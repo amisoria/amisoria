@@ -34,7 +34,7 @@ Demo mode is always reachable from **Settings → Try demo mode**; "Leave demo" 
 ## Stage (face to face)
 
 - On first entry **tap the screen once** to wake audio (iOS requires a touch to start sound).
-- The capsule at the top shows the current character; tap it to switch between **Iris / Iris (US) / Lucas / Lucas (US)** — voices follow. The choice is remembered.
+- The capsule at the top shows the current character; tap it to switch between **Iris / Iris (US) / Lucas / Lucas (US)** — voices follow. The choice is remembered. Since 1.7, with the Microsoft voice, Iris (US) and Lucas (US) have voices of their own in English, Japanese, Korean, French, Spanish and German; in every other language they share Iris's and Lucas's.
 - Subtitles appear word by word as she speaks; her expressions and gestures are cues she writes into her own replies (you see the expression, never the markup).
 - If the app sat in the background for a while, iOS may reclaim the stage; it reloads automatically — **tap once more** to restore sound.
 
@@ -45,7 +45,7 @@ Demo mode is always reachable from **Settings → Try demo mode**; "Leave demo" 
 Settings → Voice → **Natural conversation (hands-free)**. The mic button becomes a hands-free switch:
 
 1. Tap once → hands-free on (mic stays orange).
-2. Finish speaking and **pause ~1.5 s** — it sends automatically.
+2. Finish speaking and **pause ~1.5 s** — it sends automatically. Since 1.7 it also waits until the microphone has gone quiet, so a sentence spoken slowly is not cut short.
 3. The mic pauses while Iris answers (she never hears herself), then reopens.
 4. Tap the mic again → off.
 
@@ -61,11 +61,11 @@ Settings → Voice → **Voice engine** (Amisoria 1.5 and later; 1.4.x offers Mi
 
 | Choice | What it means |
 |---|---|
-| **Microsoft (free)** | Neural voices synthesized on your gateway, no key needed. The default; the four characters each have their own voice in 20 languages. |
+| **Microsoft (free)** | Neural voices synthesized on your gateway, no key needed. The default; a female and a male voice in each of the 20 languages, and since 1.7 the two US characters have their own in six of them (see Stage). |
 | **Gateway default** | Whatever TTS provider your gateway has active. This is how you use a **local voice** such as Piper or Kokoro: point OpenClaw's `openai` TTS provider at your local server, make it the gateway's provider, and pick this. The voice and model follow the host's settings; lip-sync works from the returned audio. |
 | Google / OpenAI / OpenRouter / xAI / … | Every provider your gateway reports (`tts.providers`), marked "not set up" until the host has its key. The voice is the one configured on the host. |
 
-The choice is sent with every request; the app never changes the host's own preference. If synthesis fails, the reply is read by the iPhone's built-in voice and the chat shows the gateway's reason plus a hint when it is a known one (Microsoft endpoint moved, Microsoft plugin disabled, provider has no key). The built-in voice has no male Chinese option on iOS, so Lucas sounds female in Chinese until the server voice is back, and the character's lips don't move for built-in speech.
+The choice is sent with every request; the app never changes the host's own preference. If synthesis fails, the reply is read by the iPhone's built-in voice and the chat shows the gateway's reason plus a hint when it is a known one (Microsoft endpoint moved, Microsoft plugin disabled, provider has no key). Since 1.7 the same goes for a single sentence whose audio does not arrive in time: that sentence is spoken by the built-in voice instead of appearing as text only. The built-in voice has no male Chinese option on iOS, so Lucas sounds female in Chinese until the server voice is back, and the character's lips don't move for built-in speech.
 
 ### A local voice: LFM3 Omni behind an OpenAI-style relay (user recipe)
 
