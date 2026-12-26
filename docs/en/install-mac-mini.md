@@ -33,13 +33,13 @@ the iPhone reaches your Mac mini over a private, encrypted **Tailscale** network
    nvm install 26
    nvm alias default 26
    ```
-   OpenClaw 2026.10.6 and later require Node 24.22.1+ or 26.12.1+ (2026.9.3–10.5: 24.16+ / 26.1+); Node 26 is what OpenClaw recommends, so `nvm install 26` above is deliberate. If you later upgrade Node, reinstall OpenClaw under it and run `openclaw gateway install --force`.
+   OpenClaw 2026.10.6 and later require Node 24.22.1+ or 26.12.1+ (2026.9.3–10.5: 24.16+ / 26.1+); Node 26 is what OpenClaw recommends, so `nvm install 26` above is deliberate. If you later upgrade Node, reinstall OpenClaw under it, run `openclaw gateway install --force --runtime-path "$(which node)"` (without `--runtime-path`, 2026.11.35 keeps the old Node executable in the service), and re-run `setup-host.sh` so the bridge points at the new Node too.
 2. Install OpenClaw and run its onboarding (picks a model, creates the gateway token):
    ```bash
-   npm install -g openclaw@2026.10.9
+   npm install -g openclaw@2026.11.35
    openclaw onboard
    ```
-   `2026.10.9` is the newest release Amisoria has been verified against (works with Amisoria 1.4 or later; the green dot for it comes with the release after 1.5.1). A plain `npm install -g openclaw` installs the newest release, which may not have been tested yet — see [Compatibility](compatibility.md) first.
+   `2026.11.35` is the newest release Amisoria has been verified against (with Amisoria 1.7.2, which still shows an orange "not verified" dot for it; the green dot comes with the next app release). npm may warn that some packages have install scripts it did not run; the gateway works without them. A plain `npm install -g openclaw` installs the newest release, which may not have been tested yet — see [Compatibility](compatibility.md) first.
 3. Install the gateway as a login service so it survives reboots:
    ```bash
    openclaw gateway install
@@ -127,7 +127,7 @@ Then add the model to OpenClaw's roster (`~/.openclaw/openclaw.json` → `agents
 | `origin not allowed` | `gateway.controlUi.allowedOrigins` lacks `https://<MagicDNS>`. Re-run `setup-host.sh` or add it and restart the gateway. |
 | `control ui requires device identity` | Old app build or a non-TLS connection. Use port 443 with TLS on. |
 | "Waiting for host approval…" never ends (or, before 1.6, `pairing required` keeps appearing) | Not approved yet, or the gateway restarted before approval. `openclaw devices list` → approve the id shown in the app's latest 🔐 line. |
-| A reply in English like `💾 Learned: created …  Say "undo" to revert` | OpenClaw 2026.10.9+'s Skill Workshop reviewing the conversation in the background and writing a "learned skill". Amisoria 1.6 shows it as a grey status line instead of reading it aloud. To turn the feature off on the host: `openclaw config set skills.workshop.autonomous.mode off` (no restart needed). |
+| A reply in English like `💾 Learned: created …  Say "undo" to revert` | OpenClaw's Skill Workshop (2026.10.9 and later) reviewing the conversation in the background and writing a "learned skill". Amisoria 1.6 shows it as a grey status line instead of reading it aloud. To turn the feature off on the host: `openclaw config set plugins.entries.skill-workshop.config.autonomous.mode off` on 2026.11.35, `openclaw config set skills.workshop.autonomous.mode off` on 2026.10.9 (no restart needed on 10.9). |
 | Connected but **no voice**, every reply female | Server voice unreachable → app fell back to iPhone's built-in voice. Check the bridge: `curl -s -o /dev/null -w "%{http_code}" https://<MagicDNS>/bridge/tts?path=x` should print `404` (alive); `000` means it's down → `launchctl kickstart -k gui/$(id -u)/com.amisoria.bridge`. If it prints `200`, the gateway is answering instead of the bridge (a web page, not audio): `gateway.tailscale.mode` is `"serve"` — see [compatibility → Managed Tailscale Serve](compatibility.md#managed-tailscale-serve-blocks-bridge). |
 | No voice, gateway log says `speech provider microsoft is not registered` or `Invalid provider` | `plugins.entries.microsoft.enabled` is off. Set it to `true` and fully restart the gateway (the script does this). |
 | Model returns `402` / `429` | 402 = OpenRouter has no credits; 429 = free quota exhausted or the key lacks that model (Google's free tier has Flash only, no Pro). |
@@ -163,7 +163,7 @@ tailscale serve --bg --https=443 http://127.0.0.1:18789
 tailscale serve --bg --https=443 --set-path=/bridge http://127.0.0.1:18790
 ```
 
-**6. Microsoft 403**: if the OpenClaw version is ≤ 2026.10.4, swap `node-edge-tts` to 1.2.11 ([compatibility](compatibility.md#microsoft-voice-returns-403-since-2026-10-12)).
+**6. Microsoft 403**: if the OpenClaw version is ≤ 2026.10.9, upgrade to 2026.11.35 or swap `node-edge-tts` to 1.2.11 ([compatibility](compatibility.md#microsoft-voice-returns-403-since-2026-10-12)).
 
 **7. On the phone**: host = your MagicDNS name, port 443, TLS on, token = `gateway.auth.token`. Approve the device once with `openclaw devices approve <id>`.
 

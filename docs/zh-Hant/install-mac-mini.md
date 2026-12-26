@@ -33,13 +33,13 @@ iPhone 透過 **Tailscale** 私人加密網路找到你的 Mac mini。
    nvm install 26
    nvm alias default 26
    ```
-   OpenClaw 2026.10.6 起需要 Node 24.22.1 以上或 26.12.1 以上（2026.9.3 ～ 10.5：24.16／26.1 以上）；OpenClaw 官方建議 26，所以上面裝的是 `nvm install 26`。之後若升級 Node，要在新 Node 下重裝 OpenClaw 並執行 `openclaw gateway install --force`。
+   OpenClaw 2026.10.6 起需要 Node 24.22.1 以上或 26.12.1 以上（2026.9.3 ～ 10.5：24.16／26.1 以上）；OpenClaw 官方建議 26，所以上面裝的是 `nvm install 26`。之後若升級 Node，要在新 Node 下重裝 OpenClaw，執行 `openclaw gateway install --force --runtime-path "$(which node)"`（不加 `--runtime-path` 的話，2026.11.35 的服務會繼續用舊的 Node 執行檔），再重跑一次 `setup-host.sh`，讓 bridge 也指向新的 Node。
 2. 安裝 OpenClaw 並完成初始設定(會問你要用哪家模型、並產生 gateway token):
    ```bash
-   npm install -g openclaw@2026.10.9
+   npm install -g openclaw@2026.11.35
    openclaw onboard
    ```
-   `2026.10.9` 是 Amisoria 目前驗證過的最新版本（Amisoria 1.4 以上可用；App 內的綠燈要等 1.5.1 的下一版）。直接執行 `npm install -g openclaw` 會裝到最新版，可能還沒測過，請先看[相容性](compatibility.md)。
+   `2026.11.35` 是 Amisoria 目前驗證過的最新版本（用 Amisoria 1.7.2 驗證；1.7.2 對它還是顯示橘燈「尚未驗證」，綠燈要等下一版 App）。npm 可能會警告有幾個套件的安裝腳本沒有執行，gateway 不需要它們也能運作。直接執行 `npm install -g openclaw` 會裝到最新版，可能還沒測過，請先看[相容性](compatibility.md)。
 3. 把 gateway 裝成開機自動啟動的常駐服務:
    ```bash
    openclaw gateway install
@@ -126,7 +126,7 @@ app 的模型選單會出現「Local Qwen」。
 | `origin not allowed` | `gateway.controlUi.allowedOrigins` 缺 `https://<MagicDNS>`。重新執行 `setup-host.sh`,或手動加入後重啟 gateway。 |
 | `control ui requires device identity` | 你用的是舊版 app 或非 TLS 連線。請用 Port 443 + TLS 開。 |
 | 「等待主機核准…」一直不結束(1.6 以前則是 `pairing required` 一直出現) | 還沒核准,或核准前 gateway 重啟了。`openclaw devices list` 取得 ID(以 App 最新一行 🔐 為準)再 approve。 |
-| 突然冒出一句英文 `💾 Learned: created …  Say "undo" to revert` | OpenClaw 2026.10.9 起的 Skill Workshop 在背景檢討對話、寫入「學到的 skill」。Amisoria 1.6 會把它顯示成灰色狀態行而不是念出來。想在主機關掉這個功能:`openclaw config set skills.workshop.autonomous.mode off`(不用重啟)。 |
+| 突然冒出一句英文 `💾 Learned: created …  Say "undo" to revert` | OpenClaw 的 Skill Workshop（2026.10.9 起） 在背景檢討對話、寫入「學到的 skill」。Amisoria 1.6 會把它顯示成灰色狀態行而不是念出來。想在主機關掉這個功能:2026.11.35 用 `openclaw config set plugins.entries.skill-workshop.config.autonomous.mode off`,2026.10.9 用 `openclaw config set skills.workshop.autonomous.mode off`(10.9 不用重啟)。 |
 | 連上了但**沒聲音**,且每句都變成女聲 | 伺服器語音取不到 → app 退回 iPhone 內建語音。檢查 bridge:`curl -s -o /dev/null -w "%{http_code}" https://<MagicDNS>/bridge/tts?path=x` 應回 `404`(服務活著);`000` 代表 bridge 掛了 → `launchctl kickstart -k gui/$(id -u)/com.amisoria.bridge`。若回 `200`,表示是 Gateway 在回應而不是 bridge(回的是網頁不是音檔):`gateway.tailscale.mode` 是 `"serve"`,見[相容性 → Tailscale 託管模式](compatibility.md#tailscale-託管模式會擋掉-bridge)。 |
 | 沒聲音,Gateway 記錄寫 `speech provider microsoft is not registered` 或 `Invalid provider` | `plugins.entries.microsoft.enabled` 沒開。設為 `true` 並完整重啟 Gateway(腳本會做)。 |
 | 模型回 `402` / `429` | 402 = OpenRouter 未儲值;429 = 免費配額用盡或該 key 無此模型權限(Google 免費層只有 Flash,沒有 Pro)。 |
@@ -162,7 +162,7 @@ tailscale serve --bg --https=443 http://127.0.0.1:18789
 tailscale serve --bg --https=443 --set-path=/bridge http://127.0.0.1:18790
 ```
 
-**6. Microsoft 403**：OpenClaw 版本 ≤ 2026.10.4 的話，把 `node-edge-tts` 換成 1.2.11（[相容性](compatibility.md#microsoft-語音回應-4032026-10-12-起)）。
+**6. Microsoft 403**：OpenClaw 版本 ≤ 2026.10.9 的話，升級到 2026.11.35，或把 `node-edge-tts` 換成 1.2.11（[相容性](compatibility.md#microsoft-語音回應-4032026-10-12-起)）。
 
 **7. 手機端**：Host 填 MagicDNS 名稱、Port 443、TLS 開、Token 填 `gateway.auth.token`。用 `openclaw devices approve <id>` 核准一次。
 

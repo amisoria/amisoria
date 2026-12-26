@@ -41,7 +41,11 @@ if [ -z "$OPENCLAW" ]; then
   # nvm installs are not on PATH for non-login shells — look there too
   OPENCLAW="$(ls -d "$HOME"/.nvm/versions/node/*/bin/openclaw 2>/dev/null | tail -1 || true)"
 fi
-[ -n "$OPENCLAW" ] || die "openclaw not found. Install it first:  npm install -g openclaw@2026.10.9   (then run: openclaw onboard)"
+[ -n "$OPENCLAW" ] || die "openclaw not found. Install it first:  npm install -g openclaw@2026.11.35   (then run: openclaw onboard)"
+# openclaw is a Node script. When it was only found in nvm's folders above, node is not
+# on PATH either: every openclaw call below would then fail quietly, the config check
+# would be skipped and a key this release rejects would keep the gateway from starting.
+export PATH="$(dirname "$OPENCLAW"):$PATH"
 ok "openclaw: $OPENCLAW ($("$OPENCLAW" --version 2>/dev/null | head -1))"
 # OpenClaw 2026.10.6+ needs Node 24.22.1+ (24.x) or 26.12.1+ (26 recommended) — the
 # gateway refuses to start on older Node; 2026.9.3–10.5 needed 24.16+ / 26.1+. Warn,
@@ -53,7 +57,7 @@ if [ -n "$NODE_V" ]; then
     ok "node: v$NODE_V"
   else
     warn "node v$NODE_V — OpenClaw 2026.10.6+ requires Node 24.22.1+ or 26.12.1+ (26 recommended)."
-    warn "Upgrade Node BEFORE upgrading OpenClaw:  nvm install 26 && nvm alias default 26 && npm i -g openclaw@2026.10.9 && openclaw gateway install --force"
+    warn "Upgrade Node BEFORE upgrading OpenClaw:  nvm install 26 && nvm alias default 26 && npm i -g openclaw@2026.11.35 && openclaw gateway install --force"
   fi
 fi
 [ -f "$OC_CFG" ] || die "$OC_CFG not found — run 'openclaw onboard' once, then re-run this script."
