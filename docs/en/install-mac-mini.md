@@ -39,7 +39,7 @@ the iPhone reaches your Mac mini over a private, encrypted **Tailscale** network
    npm install -g openclaw@2026.11.35
    openclaw onboard
    ```
-   `2026.11.35` is the newest release Amisoria has been verified against (with Amisoria 1.7.2, which still shows an orange "not verified" dot for it; the green dot comes with the next app release). npm may warn that some packages have install scripts it did not run; the gateway works without them. A plain `npm install -g openclaw` installs the newest release, which may not have been tested yet — see [Compatibility](compatibility.md) first.
+   `2026.11.35` is the newest release Amisoria has been verified against (with Amisoria 1.7.2 and 1.7.3; 1.7.3 shows the green dot for it, 1.7.2 still shows an orange "not verified" dot). npm may warn that some packages have install scripts it did not run; the gateway works without them. A plain `npm install -g openclaw` installs the newest release, which may not have been tested yet — see [Compatibility](compatibility.md) first.
 3. Install the gateway as a login service so it survives reboots:
    ```bash
    openclaw gateway install

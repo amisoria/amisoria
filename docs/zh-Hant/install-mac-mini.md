@@ -39,7 +39,7 @@ iPhone 透過 **Tailscale** 私人加密網路找到你的 Mac mini。
    npm install -g openclaw@2026.11.35
    openclaw onboard
    ```
-   `2026.11.35` 是 Amisoria 目前驗證過的最新版本（用 Amisoria 1.7.2 驗證；1.7.2 對它還是顯示橘燈「尚未驗證」，綠燈要等下一版 App）。npm 可能會警告有幾個套件的安裝腳本沒有執行，gateway 不需要它們也能運作。直接執行 `npm install -g openclaw` 會裝到最新版，可能還沒測過，請先看[相容性](compatibility.md)。
+   `2026.11.35` 是 Amisoria 目前驗證過的最新版本（用 Amisoria 1.7.2 和 1.7.3 驗證；1.7.3 對它顯示綠燈，1.7.2 還是顯示橘燈「尚未驗證」）。npm 可能會警告有幾個套件的安裝腳本沒有執行，gateway 不需要它們也能運作。直接執行 `npm install -g openclaw` 會裝到最新版，可能還沒測過，請先看[相容性](compatibility.md)。
 3. 把 gateway 裝成開機自動啟動的常駐服務:
    ```bash
    openclaw gateway install
