@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amisoria: It's your AI. We just give it a face.</title>
+<meta name="description" content="Four characters step out of the phone to show you Amisoria: an iPhone app that gives your own AI a face and a voice. The AI runs on your own always-on computer with OpenClaw, not on someone else's cloud.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Amisoria: It's your AI. We just give it a face.">
+<meta property="og:description" content="Four characters step out of the phone to show you Amisoria: an iPhone app that gives your own AI a face and a voice. The AI runs on your own always-on computer with OpenClaw, not on someone else's cloud.">
+<meta property="og:image" content="https://amisoria.github.io/amisoria/film/cover.jpg">
+<meta property="og:url" content="https://amisoria.github.io/amisoria/film/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: dark; --bg: #0b0e17; --panel: #151a28; --line: #262d40; --text: #f2f4f8; --dim: #a3abbd; --accent: #c86bff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-text-size-adjust: 100%; }
+  /* Each CJK language gets its own fonts first, so punctuation and shared characters take that language's shapes. */
+  :lang(zh-Hant) body, body:lang(zh-Hant) { font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  :lang(ja) body, body:lang(ja) { font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; }
+  :lang(ko) body, body:lang(ko) { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  nav a:lang(zh-Hant) { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  nav a:lang(ja) { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; }
+  nav a:lang(ko) { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  header img { width: 44px; height: 44px; border-radius: 10px; }
+  header span { font-size: 22px; font-weight: 700; letter-spacing: .01em; }
+  main { display: grid; grid-template-columns: minmax(0, min(360px, 46vh)) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; border-radius: 22px; overflow: hidden; background: #000;
+            box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 22px; }
+  .player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .player .play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+                  background: rgba(11,14,23,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+                  border: 2px solid rgba(255,255,255,.85); transition: transform .15s ease, background .15s ease; }
+  .player .play::after { content: ""; position: absolute; left: 33px; top: 24px; border-style: solid; border-width: 17px 0 17px 28px;
+                         border-color: transparent transparent transparent #fff; }
+  .player button:hover .play { transform: scale(1.07); background: rgba(200,107,255,.85); }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.22; margin: 0 0 18px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+  h1 span { display: inline-block; }
+  :lang(ko) h1, :lang(ko) p { word-break: keep-all; }
+  :lang(ja) h1, :lang(ja) p { word-break: auto-phrase; }
+  .lead { color: var(--dim); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 34px; }
+  .cta .badge img { height: 54px; display: block; }
+  .cta .setup { font-weight: 600; text-underline-offset: 4px; }
+  .cta .yt { color: var(--dim); font-size: 15px; text-underline-offset: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+          color: var(--dim); font-size: 15px; line-height: 1.3; }
+  nav a:hover { color: var(--text); border-color: #3a4360; }
+  nav a[aria-current="true"] { color: #0b0e17; background: var(--text); border-color: var(--text); font-weight: 600; }
+  .note { color: #7c859a; font-size: 13.5px; margin: 44px 0 0; max-width: 60em; }
+  noscript ul { padding-left: 1.2em; }
+  @media (max-width: 760px) {
+    .wrap { padding: 20px 18px 40px; }
+    header { margin-bottom: 18px; }
+    main { grid-template-columns: 1fr; gap: 26px; }
+    .player { max-width: 340px; margin: 0 auto; }
+    .text { order: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .player .play { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon.png" alt="" width="44" height="44"><span translate="no" class="notranslate">Amisoria</span></header>
+  <main>
+    <div class="player" id="player">
+      <button type="button" id="play" aria-label="YouTube ▶">
+        <img src="cover.jpg" alt="" width="720" height="1280">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="text">
+      <h1 id="line">It's your AI. We just give it a face.</h1>
+      <p class="lead" id="lead">Four characters step out of the phone to show you Amisoria: an iPhone app that gives your own AI a face and a voice. The AI runs on your own always-on computer with OpenClaw, not on someone else's cloud.</p>
+      <div class="cta">
+        <a class="badge" href="https://apps.apple.com/app/amisoria/id6805385809"><img id="badge" src="badges/en.svg" alt="App Store" height="54"></a>
+        <a class="setup" id="setup" href="https://github.com/amisoria/amisoria">Setup guide and source code</a>
+        <a class="yt" id="yt" href="https://www.youtube.com/watch?v=7pcPpShtFOM" rel="noopener">YouTube ↗</a>
+      </div>
+      <nav id="langs" aria-label="Language" translate="no" class="notranslate"></nav>
+      <noscript>
+        <ul>
+      <li><a href="https://www.youtube.com/watch?v=7pcPpShtFOM" lang="en">English</a></li>
+      <li><a href="https://www.youtube.com/watch?v=5HJOCnkASZg" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="https://www.youtube.com/watch?v=iWlJsHc2ZXc" lang="ja">日本語</a></li>
+      <li><a href="https://www.youtube.com/watch?v=avVKFK1JA7Y" lang="ko">한국어</a></li>
+      <li><a href="https://www.youtube.com/watch?v=OZGO22B1M-E" lang="fr">Français</a></li>
+      <li><a href="https://www.youtube.com/watch?v=6dUbXi-b1oA" lang="es">Español</a></li>
+      <li><a href="https://www.youtube.com/watch?v=InXkazdwv_E" lang="de">Deutsch</a></li>
+        </ul>
+      </noscript>
+    </div>
+  </main>
+  <p class="note" id="note">Live-action scenes are AI-generated. Full-screen app footage is real. Sequences shortened.</p>
+</div>
+<script>
+const FILMS = {
+ "en": {
+  "hl": "en",
+  "name": "English",
+  "id": "7pcPpShtFOM",
+  "title": "Amisoria: It's your AI. We just give it a face.",
+  "line": "It's your AI. We just give it a face.",
+  "lead": "Four characters step out of the phone to show you Amisoria: an iPhone app that gives your own AI a face and a voice. The AI runs on your own always-on computer with OpenClaw, not on someone else's cloud.",
+  "setup": "Setup guide and source code",
+  "note": "Live-action scenes are AI-generated. Full-screen app footage is real. Sequences shortened."
+ },
+ "zh": {
+  "hl": "zh-Hant",
+  "name": "繁體中文",
+  "id": "5HJOCnkASZg",
+  "title": "Amisoria：這是你的 AI，我們只是給它一張臉",
+  "line": "這是你的 AI，我們只是給它一張臉",
+  "lead": "四位角色從手機裡走出來，介紹 Amisoria：一款幫你自己的 AI 加上臉和聲音的 iPhone App。AI 跑在你自己那台不關機、執行 OpenClaw 的電腦上，不是別人的雲端。",
+  "setup": "安裝指南與原始碼",
+  "note": "實景畫面由 AI 生成，全螢幕的 App 畫面為實機錄影。片段經過剪輯縮短。"
+ },
+ "ja": {
+  "hl": "ja",
+  "name": "日本語",
+  "id": "iWlJsHc2ZXc",
+  "title": "Amisoria｜あなたのAIです。私たちは、顔をつけただけ。",
+  "line": "あなたのAIです。私たちは、顔をつけただけ。",
+  "lead": "4 人のキャラクターがスマホから出てきて、Amisoria を紹介します。Amisoria は、あなた自身の AI に顔と声をつける iPhone アプリです。AI が動くのは、OpenClaw を入れて常時起動しているあなた自身のパソコンです。誰かのクラウドではありません。",
+  "setup": "セットアップガイドとソースコード",
+  "note": "実写シーンは AI で生成しています。全画面のアプリ映像は実際の画面です。一部のシーンは短縮しています。"
+ },
+ "ko": {
+  "hl": "ko",
+  "name": "한국어",
+  "id": "avVKFK1JA7Y",
+  "title": "Amisoria: 당신의 AI예요. 저희는 얼굴만 만들어 드렸어요.",
+  "line": "당신의 AI예요. 저희는 얼굴만 만들어 드렸어요.",
+  "lead": "캐릭터 네 명이 휴대폰 밖으로 걸어 나와 Amisoria를 소개합니다. Amisoria는 내 AI에 얼굴과 목소리를 입혀 주는 iPhone 앱입니다. AI는 OpenClaw를 설치해 항상 켜 둔 내 컴퓨터에서 돌아갑니다. 남의 클라우드에서 돌아가는 것이 아닙니다.",
+  "setup": "설치 가이드와 소스 코드",
+  "note": "실사 장면은 AI로 생성했습니다. 전체 화면의 앱 영상은 실제 화면입니다. 일부 장면은 길이를 줄였습니다."
+ },
+ "fr": {
+  "hl": "fr",
+  "name": "Français",
+  "id": "OZGO22B1M-E",
+  "title": "Amisoria : c’est votre IA. Nous lui donnons juste un visage.",
+  "line": "C’est votre IA. Nous lui donnons juste un visage.",
+  "lead": "Quatre personnages sortent du téléphone pour vous présenter Amisoria : une app iPhone qui donne un visage et une voix à votre propre IA. Cette IA tourne sur votre propre ordinateur, allumé en permanence et équipé d’OpenClaw, pas sur le cloud de quelqu’un d’autre.",
+  "setup": "Guide d’installation et code source",
+  "note": "Les scènes en prises de vue réelles sont générées par IA. Les images de l’app en plein écran sont réelles. Séquences raccourcies."
+ },
+ "es": {
+  "hl": "es",
+  "name": "Español",
+  "id": "6dUbXi-b1oA",
+  "title": "Amisoria: es tu IA. Nosotros solo le ponemos cara.",
+  "line": "Es tu IA. Nosotros solo le ponemos cara.",
+  "lead": "Cuatro personajes salen del teléfono para presentarte Amisoria: una app para iPhone que le pone cara y voz a tu propia IA. Esa IA funciona en tu propio ordenador, siempre encendido y con OpenClaw instalado, no en la nube de otro.",
+  "setup": "Guía de instalación y código fuente",
+  "note": "Las escenas de imagen real están generadas por IA. Las imágenes de la app a pantalla completa son reales. Secuencias acortadas."
+ },
+ "de": {
+  "hl": "de",
+  "name": "Deutsch",
+  "id": "InXkazdwv_E",
+  "title": "Amisoria: Es ist deine KI. Wir geben ihr nur ein Gesicht.",
+  "line": "Es ist deine KI. Wir geben ihr nur ein Gesicht.",
+  "lead": "Vier Figuren steigen aus dem Handy und stellen dir Amisoria vor: eine iPhone-App, die deiner eigenen KI ein Gesicht und eine Stimme gibt. Die KI läuft auf deinem eigenen Computer, der dauerhaft eingeschaltet ist und OpenClaw ausführt, nicht in einer fremden Cloud.",
+  "setup": "Installationsanleitung und Quellcode",
+  "note": "Realszenen sind KI-generiert. App-Aufnahmen im Vollbild sind echt. Sequenzen gekürzt."
+ }
+};
+const ORDER = Object.keys(FILMS);
+
+function pick() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && FILMS[q]) return q;
+  for (const tag of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])) {
+    const base = String(tag).toLowerCase().split("-")[0];
+    if (FILMS[base]) return base;
+  }
+  return "en";
+}
+
+let current = null;
+function show(code, push) {
+  const f = FILMS[code];
+  current = code;
+  document.documentElement.lang = f.hl;
+  document.title = f.title;
+  // The headline may only break between its two sentences or clauses, never inside a word.
+  const h1 = document.getElementById("line");
+  h1.textContent = "";
+  for (const part of f.line.match(/[^。.，、]+[。.，、]?\s*/g)) {
+    const span = document.createElement("span");
+    span.textContent = part;
+    h1.appendChild(span);
+    if (/\s$/.test(part)) h1.appendChild(document.createTextNode(" "));
+  }
+  document.getElementById("lead").textContent = f.lead;
+  document.getElementById("setup").textContent = f.setup;
+  document.getElementById("note").textContent = f.note;
+  document.getElementById("badge").src = "badges/" + code + ".svg";
+  document.getElementById("yt").href = "https://www.youtube.com/watch?v=" + f.id;
+  const player = document.getElementById("player");
+  const frame = player.querySelector("iframe");
+  if (frame) { frame.remove(); document.getElementById("play").hidden = false; }
+  for (const a of document.querySelectorAll("#langs a")) a.setAttribute("aria-current", a.dataset.code === code ? "true" : "false");
+  if (push) history.replaceState(null, "", "?lang=" + code);
+}
+
+const nav = document.getElementById("langs");
+for (const code of ORDER) {
+  const a = document.createElement("a");
+  a.href = "?lang=" + code; a.lang = FILMS[code].hl; a.dataset.code = code; a.textContent = FILMS[code].name;
+  a.addEventListener("click", e => { e.preventDefault(); show(code, true); });
+  nav.appendChild(a);
+}
+
+// Nothing is requested from YouTube until the visitor presses play.
+document.getElementById("play").addEventListener("click", () => {
+  const f = FILMS[current];
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.youtube-nocookie.com/embed/" + f.id + "?autoplay=1&playsinline=1&rel=0&hl=" + f.hl;
+  frame.title = f.title;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  document.getElementById("play").hidden = true;
+  document.getElementById("player").appendChild(frame);
+});
+
+show(pick(), false);
+</script>
+</body>
+</html>
