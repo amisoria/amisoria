@@ -72,6 +72,7 @@ The iOS app source is private.
 ## License
 
 Code & docs: [MIT](LICENSE). Character assets: [CC BY-NC 4.0](assets/LICENSE).
+Film images ([`assets/film/`](assets/film/)), the film page and the Amisoria name and app icon: © Glen Chen (Amisoria), all rights reserved.
 Built with [OpenClaw](https://openclaw.ai), [TalkingHead](https://github.com/met4citizen/TalkingHead) (MIT), [three.js](https://threejs.org), [MakeHuman / MPFB](https://static.makehumancommunity.org/mpfb.html) (CC0 assets).
 
 © 2026 Glen Chen (Amisoria)
