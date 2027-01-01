@@ -11,6 +11,14 @@
 </p>
 
 <p align="center">
+  <a href="https://amisoria.github.io/amisoria/film/">
+    <img src="assets/film/film-cover.jpg" width="240" alt="Watch the film (2 min) · 看影片（2 分鐘）">
+  </a>
+  <br>
+  <sub>▶ <a href="https://amisoria.github.io/amisoria/film/"><b>Watch the film</b> (2 min) · <b>看影片</b>（2 分鐘）</a></sub>
+</p>
+
+<p align="center">
   <a href="https://apps.apple.com/app/amisoria/id6805385809">
     <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" height="54" alt="Download on the App Store">
   </a>
@@ -24,6 +32,7 @@ own always-on Mac (a Mac mini is ideal); your phone reaches it over a private Ta
 
 | | |
 |---|---|
+| 🎬 **Film** (2 min) | [English](https://amisoria.github.io/amisoria/film/?lang=en) · [繁體中文](https://amisoria.github.io/amisoria/film/?lang=zh) · [日本語](https://amisoria.github.io/amisoria/film/?lang=ja) · [한국어](https://amisoria.github.io/amisoria/film/?lang=ko) · [Français](https://amisoria.github.io/amisoria/film/?lang=fr) · [Español](https://amisoria.github.io/amisoria/film/?lang=es) · [Deutsch](https://amisoria.github.io/amisoria/film/?lang=de) |
 | 📲 **App** | [**Amisoria on the App Store**](https://apps.apple.com/app/amisoria/id6805385809) — free, iPhone (iOS 26.5 or later). Not offered in the mainland China storefront. |
 | 🛠️ **Set up your Mac mini** | [English](docs/en/install-mac-mini.md) · [繁體中文](docs/zh-Hant/install-mac-mini.md) |
 | 📖 **User guide** | [English](docs/en/user-guide.md) · [繁體中文](docs/zh-Hant/user-guide.md) |
